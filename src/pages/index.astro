@@ -1,17 +1,1027 @@
 ---
-
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Contents Business Academy</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+        color: #333;
+        background: #fff;
+      }
+
+      /* ナビゲーション */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.97);
+        z-index: 1000;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+
+      nav ul {
+        display: flex;
+        justify-content: center;
+        list-style: none;
+        gap: 40px;
+        padding: 18px 20px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: #333;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        transition: color 0.2s;
+      }
+
+      nav ul li a:hover {
+        color: #c8a96e;
+      }
+
+      /* ヒーロー */
+      #home {
+        margin-top: 56px;
+        padding: 0;
+      }
+
+      #home img {
+        width: 100%;
+        display: block;
+      }
+
+      /* セクション共通 */
+      section {
+        padding: 80px 20px;
+      }
+
+      .section-inner {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .section-title .en {
+        font-size: 12px;
+        color: #888;
+        letter-spacing: 0.2em;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      .section-title h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1a1a2e;
+        letter-spacing: 0.05em;
+      }
+
+      .section-title.white h2 {
+        color: #fff;
+      }
+
+      .section-title.white .en {
+        color: #aaa;
+      }
+
+      /* ─── ABOUT ─── */
+      #about {
+        background: #dceef8;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+      }
+
+      .about-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .about-card h3 {
+        font-size: 17px;
+        font-weight: 700;
+        color: #1a1a2e;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .about-card img {
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      .about-card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .about-card ul li {
+        font-size: 13px;
+        line-height: 1.7;
+        color: #444;
+        padding-left: 14px;
+        position: relative;
+      }
+
+      .about-card ul li::before {
+        content: "・";
+        position: absolute;
+        left: 0;
+        color: #2a6496;
+      }
+
+      /* ─── REASON ─── */
+      #reason {
+        background: #1a1a2e;
+        color: #fff;
+      }
+
+      .reason-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        align-items: start;
+      }
+
+      .reason-col {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .reason-col img {
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      /* ─── SUPPORT ─── */
+      #support {
+        background: #fff;
+      }
+
+      .support-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px 30px;
+      }
+
+      .support-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .support-card img {
+        width: 70%;
+        max-width: 160px;
+        height: 160px;
+        object-fit: contain;
+      }
+
+      .support-card p {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a2e;
+        line-height: 1.5;
+      }
+
+      /* ─── CONTENT BUSINESS ─── */
+      #content-business {
+        background: #d8e8f0;
+        padding: 80px 0;
+      }
+
+      #content-business .section-inner {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .content-business-stack {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .cb-header {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+      }
+
+      .cb-header img {
+        max-width: 600px;
+        width: 80%;
+      }
+
+      .cb-row3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        width: 100%;
+        align-items: end;
+      }
+
+      .cb-row3 img {
+        width: 100%;
+      }
+
+      /* ─── CURRICULUM ─── */
+      #curriculum {
+        background: #f5f5f5;
+        padding: 60px 20px;
+      }
+
+      #curriculum .section-title {
+        text-align: left;
+        margin-bottom: 30px;
+      }
+
+      #curriculum .section-title h2 {
+        font-size: 26px;
+        font-weight: 700;
+        color: #1a1a2e;
+        border-bottom: none;
+      }
+
+      .curriculum-subheader {
+        background: #e0e4ea;
+        text-align: center;
+        padding: 14px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #1a1a2e;
+        margin-bottom: 40px;
+        border-radius: 4px;
+      }
+
+      .curriculum-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+
+      .curriculum-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .curriculum-step-label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .curriculum-step-label img {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+      }
+
+      .curriculum-step-label span {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1a1a2e;
+        line-height: 1.4;
+      }
+
+      .curriculum-col .illust img {
+        width: 100%;
+      }
+
+      .curriculum-col .desc {
+        font-size: 13px;
+        color: #555;
+        line-height: 1.8;
+        text-align: center;
+      }
+
+      .curriculum-btn {
+        text-align: center;
+      }
+
+      .curriculum-btn a {
+        display: inline-block;
+        background: #1a1a2e;
+        color: #fff;
+        text-decoration: none;
+        padding: 18px 80px;
+        border-radius: 40px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        transition: opacity 0.2s;
+      }
+
+      .curriculum-btn a:hover {
+        opacity: 0.8;
+      }
+
+      /* ─── PLAN ─── */
+      #plan {
+        background: #1a1a2e;
+        color: #fff;
+      }
+
+      .plan-tabs {
+        display: flex;
+        gap: 0;
+        margin-bottom: 0;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .plan-tab {
+        flex: 1;
+        padding: 14px 20px;
+        background: #2a2a4e;
+        color: #aaa;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 600;
+        position: relative;
+        transition: all 0.2s;
+      }
+
+      .plan-tab.active {
+        background: #fff;
+        color: #1a1a2e;
+      }
+
+      .tab-badge {
+        display: inline-block;
+        background: #c8a96e;
+        color: #fff;
+        font-size: 10px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+
+      .plan-detail {
+        background: #fff;
+        color: #333;
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 30px;
+        border-radius: 0 0 12px 12px;
+      }
+
+      .plan-price-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        border: 1px solid #ddd;
+        padding: 14px 20px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+      }
+
+      .price-label {
+        font-size: 13px;
+        color: #888;
+        min-width: 40px;
+      }
+
+      .price-period {
+        font-size: 15px;
+        font-weight: 600;
+        color: #1a1a2e;
+      }
+
+      .price-amount {
+        font-size: 32px;
+        font-weight: 700;
+        color: #c8a96e;
+        margin-left: auto;
+      }
+
+      .price-amount span {
+        font-size: 14px;
+        color: #555;
+        font-weight: 400;
+      }
+
+      .plan-desc-box {
+        background: #f5f8fa;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+        font-size: 13px;
+        line-height: 1.9;
+        color: #444;
+      }
+
+      .plan-desc-box p { font-weight: 600; margin-bottom: 8px; }
+      .plan-desc-box ul { padding-left: 16px; }
+      .plan-desc-box li { margin-bottom: 4px; }
+
+      .plan-curriculum-label,
+      .plan-services-label {
+        background: #2a4a7a;
+        color: #fff;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        border-radius: 4px;
+        margin-bottom: 16px;
+      }
+
+      .plan-curriculum-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 24px;
+        align-items: center;
+      }
+
+      .plan-curriculum-body img {
+        width: 100%;
+        border-radius: 6px;
+      }
+
+      .plan-instructor-img {
+        border-radius: 8px !important;
+        object-fit: cover;
+      }
+
+      .services-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .services-table tr {
+        border-bottom: 1px solid #eee;
+      }
+
+      .services-table td {
+        padding: 12px 8px;
+        color: #444;
+      }
+
+      .services-table td:last-child {
+        text-align: center;
+        color: #1a1a2e;
+        font-weight: 700;
+        width: 60px;
+      }
+
+      .plan-services {
+        margin-top: 8px;
+      }
+
+      /* ─── VOICE ─── */
+      #voice {
+        background: #f9f6f0;
+      }
+
+      .voice-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .voice-card img {
+        width: 100%;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      }
+
+      /* ─── FAQ ─── */
+      #faq {
+        background: #fff;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .faq-item {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+
+      .faq-question {
+        background: #1a1a2e;
+        color: #fff;
+        padding: 20px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .faq-label {
+        color: #c8a96e;
+        font-size: 20px;
+        font-weight: 700;
+        flex-shrink: 0;
+        line-height: 1.3;
+      }
+
+      .faq-answer {
+        padding: 20px 24px;
+        font-size: 14px;
+        line-height: 1.9;
+        color: #555;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: #faf9f6;
+      }
+
+      /* ─── CONTACT ─── */
+      #contact {
+        background: #1a1a2e;
+        color: #fff;
+        text-align: center;
+      }
+
+      .contact-btn img {
+        max-width: 420px;
+        width: 100%;
+        cursor: pointer;
+        transition: opacity 0.2s;
+      }
+
+      .contact-btn img:hover {
+        opacity: 0.85;
+      }
+
+      /* ─── FOOTER ─── */
+      footer {
+        background: #111;
+        color: #999;
+        padding: 40px 20px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 2.2;
+      }
+
+      footer .company {
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      footer a {
+        color: #999;
+        text-decoration: none;
+      }
+
+      footer a:hover { color: #fff; }
+
+      .footer-links {
+        margin-top: 16px;
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        font-size: 12px;
+      }
+
+      .copyright {
+        margin-top: 16px;
+        font-size: 11px;
+      }
+
+      /* ─── レスポンシブ ─── */
+      @media (max-width: 768px) {
+        nav ul { gap: 12px; flex-wrap: wrap; }
+
+        .about-grid,
+        .support-grid,
+        .curriculum-grid,
+        .voice-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .reason-row,
+        .plan-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .steps {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .steps img { max-width: 80%; }
+
+        .section-title h2 { font-size: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ナビゲーション -->
+    <nav>
+      <ul>
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#about">ABOUT</a></li>
+        <li><a href="#support">SUPPORT</a></li>
+        <li><a href="#plan">COURSE & PLAN</a></li>
+        <li><a href="#voice">VOICE</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <!-- ヒーロー -->
+    <section id="home">
+      <img src="/hero_image_pc.png" alt="Contents Business Academy" />
+    </section>
+
+    <!-- CBAとは -->
+    <section id="about">
+      <div class="section-inner">
+        <div class="section-title">
+          <span class="en">ABOUT</span>
+          <h2>Contents Business Academy とは</h2>
+        </div>
+        <p style="text-align:center; line-height:1.9; font-size:15px; margin-bottom:50px;">
+          「コンテンツビジネス」における企画・集客・販売・運営を学び、<br>
+          オンライン講師、プロデューサーとしての起業を目指すスクールです。
+        </p>
+        <div class="about-grid">
+          <div class="about-card">
+            <h3>業界トップからの最高級な<br>フィードバック</h3>
+            <img src="/about03.png" alt="業界トップからのフィードバック" />
+            <ul>
+              <li>コンテンツビジネスによる累計売り上げ300億以上</li>
+              <li>20年間第一線で活躍し続ける業界トップクラスのプロから直接フィードバックを受けられます。</li>
+            </ul>
+          </div>
+          <div class="about-card">
+            <h3>コーチングのプロによる<br>徹底した行動管理</h3>
+            <img src="/about02.png" alt="コーチングのプロによる行動管理" />
+            <ul>
+              <li>毎日の日報管理で行動を習慣化</li>
+              <li>クラスごとの専属講師にいつでも相談できる</li>
+              <li>チーム体制で仲間と助け合いながら成長できる</li>
+              <li>回数無制限！LINE@でいつでも個別相談可能</li>
+            </ul>
+          </div>
+          <div class="about-card">
+            <h3>オンラインで完結！<br>どこでも学べる</h3>
+            <img src="/about04.png" alt="オンラインで完結" />
+            <ul>
+              <li>オンラインで、自分のライフスタイルに合わせて学べる環境を完備。</li>
+              <li>子持ち、海外住みでも成果をされている方が多くいらっしゃいます。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 選ばれる理由 -->
+    <section id="reason">
+      <div class="section-inner">
+        <div class="section-title white">
+          <span class="en">REASON</span>
+          <h2>Contents Business Academyで成果が出る理由</h2>
+        </div>
+        <div class="reason-layout">
+          <div class="reason-col">
+            <img src="/reason01.png" alt="コンテンツ業界トップによる指導 × プロコーチによる行動管理" />
+            <img src="/reason03.png" alt="業界トップによる指導 長倉顕太" />
+          </div>
+          <div class="reason-col">
+            <img src="/reason02.png" alt="メイン講師" />
+            <img src="/reason04.png" alt="セミナー風景" />
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:40px;">
+          <a href="#plan" style="display:inline-block; background:#c8a96e; color:#fff; text-decoration:none; padding:16px 60px; border-radius:40px; font-size:15px; font-weight:600; letter-spacing:0.05em;">詳しくはこちら</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- サポート -->
+    <section id="support">
+      <div class="section-inner">
+        <div class="section-title">
+          <span class="en">SUPPORT</span>
+          <h2>なりたい姿を叶えるための充実したサポート</h2>
+        </div>
+        <p style="text-align:center; font-size:14px; color:#555; margin-top:-30px; margin-bottom:40px;">結果にコミットした行動管理　充実すぎるサポートによって確実に結果が出せる！</p>
+        <div class="support-grid">
+          <div class="support-card">
+            <img src="/support01.png" alt="LINE個別相談" />
+            <p>回数無制限の<br>LINE@個別相談</p>
+          </div>
+          <div class="support-card">
+            <img src="/support02.png" alt="グループコーチング" />
+            <p>月2回の<br>グループコーチング</p>
+          </div>
+          <div class="support-card">
+            <img src="/support03.png" alt="ワークシート" />
+            <p>ワークシート形式の<br>教材</p>
+          </div>
+          <div class="support-card">
+            <img src="/support04.png" alt="日報管理" />
+            <p>毎日の<br>日報管理</p>
+          </div>
+          <div class="support-card">
+            <img src="/support05.png" alt="専属講師" />
+            <p>クラスごとの<br>専属講師</p>
+          </div>
+          <div class="support-card">
+            <img src="/support06.png" alt="チーム体制" />
+            <p>チーム体制で<br>仲間と成長</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- コンテンツビジネスとは -->
+    <section id="content-business">
+      <div class="section-inner">
+        <div class="content-business-stack">
+          <div class="cb-header">
+            <img src="/content_buisiness01.png" alt="コンテンツとは？" />
+          </div>
+          <div class="cb-row3">
+            <img src="/content_buisiness02.png" alt="本・ゲーム・音楽・映画" />
+            <img src="/content_buisiness03.png" alt="セミナー・オンラインプログラム" />
+            <img src="/content_buisiness04.png" alt="YouTube・電子書籍" />
+          </div>
+          <div class="cb-header">
+            <img src="/content_buisiness05.png" alt="コンテンツビジネスとは？" />
+          </div>
+          <div class="cb-row3">
+            <img src="/content_buisiness06.png" alt="商品作成" />
+            <img src="/content_buisiness07.png" alt="集客" />
+            <img src="/content_buisiness08.png" alt="販売" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- カリキュラム -->
+    <section id="curriculum">
+      <div class="section-inner">
+        <div class="section-title">
+          <span class="en">CURRICULUM</span>
+          <h2>初心者でも安心のカリキュラム</h2>
+        </div>
+        <div class="curriculum-subheader">カリキュラムの全体像</div>
+        <div class="curriculum-grid">
+          <div class="curriculum-col">
+            <div class="curriculum-step-label">
+              <img src="/step1.png" alt="STEP1" />
+              <span>コンテンツ内容<br>の確定</span>
+            </div>
+            <div class="illust"><img src="/curriculum01.png" alt="コンテンツ内容の確定" /></div>
+            <div class="desc">自分の強み・マーケットの状況を踏まえてコンテンツの方向性を決める。</div>
+          </div>
+          <div class="curriculum-col">
+            <div class="curriculum-step-label">
+              <img src="/step2.png" alt="STEP2" />
+              <span>商品設計</span>
+            </div>
+            <div class="illust"><img src="/curriculum02.png" alt="商品設計" /></div>
+            <div class="desc">フロント商品の作成<br>バックエンド商品の作成</div>
+          </div>
+          <div class="curriculum-col">
+            <div class="curriculum-step-label">
+              <img src="/step3.png" alt="STEP3" />
+              <span>集客・販売</span>
+            </div>
+            <div class="illust"><img src="/curriculum03.png" alt="集客・販売" /></div>
+            <div class="desc">電子書籍執筆・出版・SNS発信、バックエンドセールス</div>
+          </div>
+        </div>
+        <div class="curriculum-btn">
+          <a href="#">詳しくはこちら 🤞</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 料金プラン -->
+    <section id="plan">
+      <div class="section-inner">
+        <div class="section-title white">
+          <span class="en">COURSE & PLAN</span>
+          <h2>料金プラン</h2>
+        </div>
+
+        <!-- タブ -->
+        <div class="plan-tabs">
+          <button class="plan-tab active" onclick="showPlan('basic')">
+            <span class="tab-badge">おすすめ</span>ベーシックプラン
+          </button>
+          <button class="plan-tab" onclick="showPlan('light')">ライトプラン</button>
+        </div>
+
+        <!-- ベーシックプラン -->
+        <div id="plan-basic" class="plan-detail">
+          <div class="plan-price-row">
+            <div class="price-label">価格</div>
+            <div class="price-period">12ヶ月</div>
+            <div class="price-amount">877,800<span>円（税込）</span></div>
+          </div>
+          <div class="plan-desc-box">
+            <p>【ベーシックコース限定】</p>
+            <ul>
+              <li>電子書籍出版によるマーケティング手法を学べる！</li>
+              <li>約6ヶ月の【集客・販売実践】によって、実際に商品を販売できるまでサポート。</li>
+              <li>※ライトコースでは約1ヶ月となります</li>
+            </ul>
+            <p style="margin-top:12px; font-size:13px; color:#555;">「集客・販売実践」では毎日自分のコーチングメソッドで、自分でPDCAを回せるようにします。<br>【行動力の高い人のためのみに身に着く習慣スキル】が身につきます。</p>
+          </div>
+          <div class="plan-curriculum-section">
+            <div class="plan-curriculum-label">カリキュラム</div>
+            <div class="plan-curriculum-body">
+              <img src="/basic_plan_carriculum.png" alt="ベーシックプランカリキュラム" />
+              <img src="/light_plan_image01.png" alt="講師" class="plan-instructor-img" />
+            </div>
+          </div>
+          <div class="plan-services">
+            <div class="plan-services-label">受けられるサービス</div>
+            <table class="services-table">
+              <tr><td>コンテンツビジネスの全てを学べる｜長倉動画教材</td><td>●</td></tr>
+              <tr><td>長倉さん・認定ファシリテーターによるグループコンサル</td><td>●</td></tr>
+              <tr><td>体系的に学べるワークシート教材</td><td>●</td></tr>
+              <tr><td>リアルタイムでの添削・FB</td><td>●</td></tr>
+              <tr><td>毎日の日報管理</td><td>●</td></tr>
+              <tr><td>特別リアルイベントへの参加</td><td>●</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- ライトプラン -->
+        <div id="plan-light" class="plan-detail" style="display:none;">
+          <div class="plan-price-row">
+            <div class="price-label">価格</div>
+            <div class="price-period">6ヶ月</div>
+            <div class="price-amount">550,000<span>円（税込）</span></div>
+          </div>
+          <div class="plan-desc-box">
+            <p>【ライトコース】</p>
+            <ul>
+              <li>極めたいライトコースでも、コンテンツ販売に必要な全てのノウハウを学べます。</li>
+              <li>集客・販売実践は約1ヶ月。</li>
+            </ul>
+          </div>
+          <div class="plan-curriculum-section">
+            <div class="plan-curriculum-label">カリキュラム</div>
+            <div class="plan-curriculum-body">
+              <img src="/light_plan_curriculum.png" alt="ライトプランカリキュラム" />
+              <img src="/light_plan_image01.png" alt="講師" class="plan-instructor-img" />
+            </div>
+          </div>
+          <div class="plan-services">
+            <div class="plan-services-label">受けられるサービス</div>
+            <table class="services-table">
+              <tr><td>コンテンツビジネスの全てを学べる｜長倉動画教材</td><td>●</td></tr>
+              <tr><td>長倉さん・認定ファシリテーターによるグループコンサル</td><td>●</td></tr>
+              <tr><td>体系的に学べるワークシート教材</td><td>●</td></tr>
+              <tr><td>リアルタイムでの添削・FB</td><td>●</td></tr>
+              <tr><td>毎日の日報管理</td><td>●</td></tr>
+              <tr><td>特別リアルイベントへの参加</td><td>—</td></tr>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <script is:inline>
+      function showPlan(type) {
+        document.getElementById('plan-basic').style.display = type === 'basic' ? 'block' : 'none';
+        document.getElementById('plan-light').style.display = type === 'light' ? 'block' : 'none';
+        document.querySelectorAll('.plan-tab').forEach((t, i) => {
+          t.classList.toggle('active', (i === 0 && type === 'basic') || (i === 1 && type === 'light'));
+        });
+      }
+    </script>
+
+    <!-- 受講生の声 -->
+    <section id="voice">
+      <div class="section-inner">
+        <div class="section-title">
+          <span class="en">VOICE</span>
+          <h2>受講生の声</h2>
+        </div>
+        <div class="voice-grid">
+          <div class="voice-card"><img src="/voice01_pc.png" alt="受講生の声1" /></div>
+          <div class="voice-card"><img src="/voice02_pc.png" alt="受講生の声2" /></div>
+          <div class="voice-card"><img src="/voice03_pc.png" alt="受講生の声3" /></div>
+          <div class="voice-card"><img src="/voice04_pc.png" alt="受講生の声4" /></div>
+          <div class="voice-card"><img src="/voice05_pc.png" alt="受講生の声5" /></div>
+          <div class="voice-card"><img src="/voice06_pc.png" alt="受講生の声6" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-inner">
+        <div class="section-title">
+          <span class="en">FAQ</span>
+          <h2>よくある質問</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-label">Q</span>
+              <span>実績がなくてもコンテンツを作れますか？</span>
+            </div>
+            <div class="faq-answer">
+              <span class="faq-label">A</span>
+              <span>実績は必要ありません。重要なのはマーケットを見極めて必要とする人に届けることです。</span>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-label">Q</span>
+              <span>子どもがいても参加できますか？</span>
+            </div>
+            <div class="faq-answer">
+              <span class="faq-label">A</span>
+              <span>可能です。オンライン・ワークシート形式で子育てとの両立ができます。子持ち・海外住みでも成果を出している受講生が多くいます。</span>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <span class="faq-label">Q</span>
+              <span>完全オンラインで受講できますか？</span>
+            </div>
+            <div class="faq-answer">
+              <span class="faq-label">A</span>
+              <span>はい、全てオンラインで完結します。自分のライフスタイルに合わせて学ぶことができます。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせ -->
+    <section id="contact">
+      <div class="section-inner" style="text-align:center;">
+        <div class="section-title white">
+          <span class="en">CONTACT</span>
+          <h2>お問い合わせ</h2>
+        </div>
+        <div class="contact-btn">
+          <img src="/contact_button.png" alt="お問い合わせはこちら" />
+        </div>
+      </div>
+    </section>
+
+    <!-- フッター -->
+    <footer>
+      <div class="company">CBS出版株式会社</div>
+      <div>〒150-0031 東京都渋谷区桜丘町31番14号 岡三桜丘ビル SLACK SHIBUYA 603号室</div>
+      <div>TEL：050-3558-4878　／　MAIL：cbs.publish@gmail.com</div>
+      <div class="footer-links">
+        <a href="#">プライバシーポリシー</a>
+        <a href="#">特定商取引法に基づく表記</a>
+      </div>
+      <div class="copyright">© CBS出版株式会社 All Rights Reserved.</div>
+    </footer>
+
+  </body>
 </html>
